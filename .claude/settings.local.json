@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext \"E:\\\\cs-self-learning\\\\science resear\\\\Gaussian Processes for Machine Learning.pdf\" -)",
+      "Bash(pdftotext \"E:\\\\cs-self-learning\\\\science resear\\\\Roy 等 - 2020 - Spatial shrinkage via the product independe.pdf\" -)"
+    ]
+  }
+}
