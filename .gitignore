@@ -1,0 +1,11 @@
+# Local research artifacts (kept out of the remote repository)
+work/ZINC_Spatial_Models_with_PING_Prior.pdf
+work/ZINC_PING_算法与代码说明.md
+work/zinc_ping_demo.ipynb
+
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
