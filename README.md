@@ -1,8 +1,24 @@
 # ZINC–PING 代码目录说明
 
-本目录包含空间零膨胀模型的数据模拟、模型定义、MCMC 采样、测试集预测、评价指标和实验 Notebook。
+### 模拟数据原理
 
-## `zinc_ping/`：核心代码
+对于每个样本，我们随机生成协变量矩阵 X = [X₁, X₂]。我们在模拟研究的所有数据集中使用相同的回归系数 β_o = β_p = (1, 1)ᵀ。空间随机效应 W_o 和 W_p 从 Recta 等（2012）提出的多元高斯过程中生成。需要注意的是，高昂的计算成本使得仔细探索模型结构并将其扩展到更高维的情境变得困难。
+
+$$
+\begin{bmatrix} W_o \\ W_p \end{bmatrix} \sim N\left(
+\begin{bmatrix} 0 \\ 0 \end{bmatrix},
+\begin{bmatrix}
+C(\cdot|\nu_o, \phi_o, \sigma^2_o) & \rho L_o L_p^T \\
+\rho L_o L_p^T & C(\cdot|\nu_p, \phi_p, \sigma^2_p)
+\end{bmatrix}
+\right)
+$$
+
+其中 C(·|ν_o, φ_o, σ²_o) 和 C(·|ν_p, φ_p, σ²_p) 分别是 W_o 和 W_p 的协方差矩阵。ρ 表示同一位置发生和程度过程之间的交叉相关性。我们设 ρ=0.7 以施加中等程度的正交叉相关。L_o 和 L_p 分别是 C(·|ν_o, φ_o, σ²_o) 和 C(·|ν_p, φ_p, σ²_p) 的下三角 Cholesky 因子。协方差矩阵来自 Matérn 类（参见 Rasmussen 和 Williams, 2006; Rasmussen, 2004），参数为 ν_o=ν_p=0.5，σ²_o=σ²_p=1，φ_o=φ_p=0.2。我们使用指数协方差函数（ν=0.5）来生成一个"粗糙"的、非均方可微的潜在空间过程（Rasmussen, 2004）。
+
+我们首先从潜在发生过程 O(s) 中生成实现，其潜在概率表面被建模为 π(s) = logit⁻¹(X(s)′β_O + W_O(s))。然后，我们从相应的程度分布 F̃(·|θ(s))（式 2）中生成具有空间变化强度（或均值）过程 θ(s) 的程度过程 P(s) 的实现。我们分别使用零截断泊松分布、对数正态分布、泊松分布和 Type I Tobit 分布来处理栅栏计数、栅栏半连续、混合计数和混合半连续的情况。对于栅栏计数和混合计数的情况，我们将潜在强度过程建模为 θ(s) = exp{X(s)′β_P + W_p(s)}。对于半连续模型，我们指定 θ(s) = (μ(s), τ²)，其中均值过程 μ(s) = X(s)′β_P + W_p(s)，方差 τ²=0.1。最后，观测数据从相应的空间两部模型 F(·|O(s), P(s)) 的分布中抽取。我们的模拟数据集在零值和非零值观测的数量上是平衡的（见补充材料的摘要）。
+
+## zinc_ping：核心代码
 
 ### `synthetic.py`
 
@@ -17,17 +33,9 @@
 
 负责定义 ZINC–PING 模型及似然函数。
 
-- `ZINCPINGConfig`：保存 PING 因子数量、近零阈值、正值似然、lognormal 方差和交叉相关系数等固定配置。
-- `ZINCPINGModel`：保存空间位置、响应和协变量，构造 GPflow 核矩阵，并计算 Bernoulli、Gamma 和 lognormal 似然。
-- `posterior_quantities()`：根据一次参数状态计算发生概率、正值条件均值、近零概率和无条件均值。
-
 ### `sampler.py`
 
 负责模型的 MCMC 后验采样。
-
-- `elliptical_slice()`：实现高斯先验潜变量的椭圆切片采样。
-- `ZINCPINGSampler`：依次更新发生过程、程度回归系数、PING 潜在因子和尺度参数。
-- `MCMCResult`：保存保留的后验样本、潜在空间场、预测量和接受率。
 
 ### `prediction.py`
 
@@ -41,9 +49,6 @@
 ### `evaluation.py`
 
 负责数据划分和预测评价。
-
-- `stratified_train_test_indices()`：按照零值/正值标签进行分层训练测试划分。
-- `evaluate_predictions()`：计算 RMSE、MAE、F1、Accuracy、Precision、Recall、AUC 和 Positive RMSE。
 
 ### `baselines.py`
 
@@ -59,19 +64,6 @@
 
 负责组织完整的重复模拟实验。
 
-- `SimulationScenario`：定义样本量、目标零比例、空间相关参数和数据生成参数。
-- `fit_one_model()`：拟合一次 ZIGP 或 ZINC–PING，并在验证集上预测。
-- `shape_diagnostics()`：计算 Surface RMSE、Tail RMSE、Peak Jaccard、Q95 Ratio 和峰度误差。
-- `run_repeated_benchmark()`：依次生成数据、分层划分、拟合全部模型、计算指标并保存检查点。
-
-### `plotting.py`
-
-负责绘制空间曲面和 MCMC 参数轨迹图。
-
-### `__init__.py`
-
-集中导出常用的模型、采样器、数据生成器、预测函数和评价函数，使它们可以直接从 `zinc_ping` 包导入。
-
 ## `notebooks/`：实验入口
 
 ### `model_comparison_experiment.ipynb`
@@ -84,28 +76,3 @@
 4. 汇总核心预测指标和尾部恢复指标；
 5. 检查实际零比例和异常预测值；
 6. 绘制模型比较图和代表场景的程度曲面。
-
-### 实验结果文件
-
-- `overnight_results_checkpoint.csv`：实验过程中逐轮更新的临时检查点。
-- `overnight_results.csv`：完整实验结束后保存的最终指标表。
-
-## `tests/`：自动测试
-
-### `test_zinc_ping.py`
-
-检查以下功能是否正常：
-
-- Gamma 和 lognormal 似然能否返回有限值；
-- PING 和 Lee–Haran 数据生成器的输出形状与参数设置；
-- 目标零比例校准；
-- 短 MCMC 链能否运行并保存正确形状的样本；
-- 程度回归系数能否更新；
-- 分层数据划分和评价指标；
-- 尖峰厚尾曲面诊断指标。
-
-## 其他文件夹
-
-- `docs/`：模型推导、代码导读和阶段性疑惑记录。
-- `references/`：本地保存的论文原文。
-- `requirements.txt`：Python 依赖及版本范围。
