@@ -47,10 +47,11 @@ def make_ping_simulation(
     num_ping_factors: int = 3,
     phi_o: float = 0.2,
     phi_p: float = 0.2,
-    beta_o: tuple[float, float] = (-0.15, 1.0),
+    beta_o: tuple[float, float] = (0.0, 0.0),
     epsilon: float = 0.03,
     sigma2_p: float = 0.7,
     alpha: float = 6.0,
+    zero_rate: float | None = None,
     seed: int = 2026,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, np.ndarray | float]]:
     """Draw one unfiltered simulation exactly from the ZINC--PING model."""
@@ -77,6 +78,15 @@ def make_ping_simulation(
     latent_kurtosis, latent_tail_ratio = field_shape(h**2)
     prevalence_mean = epsilon + sigma2_p * h**2
     eta = X @ np.asarray(beta_o) + occurrence_field
+    occurrence_intercept = 0.0
+    if zero_rate is not None:
+        if not 0.0 < zero_rate < 1.0:
+            raise ValueError("zero_rate must lie between zero and one")
+        occurrence_intercept = brentq(
+            lambda intercept: expit(intercept + eta).mean() - (1.0-zero_rate),
+            -30.0, 30.0,
+        )
+        eta = occurrence_intercept + eta
     pi = expit(eta)
     occurrence = rng.binomial(1, pi)
     positive = rng.gamma(shape=alpha, scale=prevalence_mean / alpha)
@@ -93,6 +103,9 @@ def make_ping_simulation(
         "phi_p": phi_p,
         "ping_factors": factors,
         "occurrence_field": occurrence_field,
+        "target_zero_rate": zero_rate,
+        "realized_zero_rate": float(np.mean(response == 0)),
+        "occurrence_intercept": occurrence_intercept,
         "latent_excess_kurtosis": latent_kurtosis,
         "latent_tail_ratio": latent_tail_ratio,
     }

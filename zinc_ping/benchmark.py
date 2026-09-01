@@ -12,7 +12,7 @@ from .evaluation import evaluate_predictions, stratified_train_test_indices
 from .model import ZINCPINGConfig, ZINCPINGModel
 from .prediction import predict_held_out
 from .sampler import ZINCPINGSampler
-from .synthetic import make_lee_haran_semicontinuous
+from .synthetic import make_lee_haran_semicontinuous, make_ping_simulation
 from .baselines import fit_classical_baselines
 
 
@@ -28,6 +28,10 @@ class SimulationScenario:
     phi_p: float = 0.2
     sample_size: int | None = None
     zero_rate: float = 0.5
+    data_family: str = "lee_haran_lognormal"
+    true_factors: int = 3
+    gamma_alpha: float = 6.0
+    sigma2_p: float = 0.7
 
 
 def shape_diagnostics(
@@ -89,11 +93,12 @@ def fit_one_model(
     seed: int,
     tau2: float = 0.1,
     rho: float = 0.0,
+    positive_likelihood: str = "lognormal",
 ) -> tuple[dict[str, float], dict[str, np.ndarray], object]:
     """Fit one M-factor model and return metrics, predictions and draws."""
     config = ZINCPINGConfig(
         num_ping_factors=fitted_factors, epsilon=epsilon,
-        positive_likelihood="lognormal", lognormal_tau2=tau2,
+        positive_likelihood=positive_likelihood, lognormal_tau2=tau2,
         cross_correlation=rho,
     )
     occurrence_kernel = gpflow.kernels.Matern12(variance=1.0, lengthscales=phi_o)
@@ -164,15 +169,27 @@ def run_repeated_benchmark(
             )
             data_seed = seed + 10_000 * scenario_index + repetition
             scenario_n = scenario.sample_size or n_total
-            locations, X, response, truth = make_lee_haran_semicontinuous(
-                n_total=scenario_n,
-                rho=scenario.rho,
-                phi_o=scenario.phi_o,
-                phi_p=scenario.phi_p,
-                tau2=scenario.tau2,
-                zero_rate=scenario.zero_rate,
-                seed=data_seed,
-            )
+            if scenario.data_family == "lee_haran_lognormal":
+                locations, X, response, truth = make_lee_haran_semicontinuous(
+                    n_total=scenario_n, rho=scenario.rho,
+                    phi_o=scenario.phi_o, phi_p=scenario.phi_p,
+                    tau2=scenario.tau2, zero_rate=scenario.zero_rate,
+                    seed=data_seed,
+                )
+                fitted_likelihood = "lognormal"
+                fitted_rho = scenario.rho
+            elif scenario.data_family == "hurdle_gamma_ping":
+                locations, X, response, truth = make_ping_simulation(
+                    n=scenario_n, num_ping_factors=scenario.true_factors,
+                    phi_o=scenario.phi_o, phi_p=scenario.phi_p,
+                    epsilon=scenario.epsilon, sigma2_p=scenario.sigma2_p,
+                    alpha=scenario.gamma_alpha, zero_rate=scenario.zero_rate,
+                    seed=data_seed,
+                )
+                fitted_likelihood = "gamma"
+                fitted_rho = 0.0
+            else:
+                raise ValueError(f"unknown data_family: {scenario.data_family}")
             scenario_n_train = (
                 int(round(scenario_n * train_fraction))
                 if train_fraction is not None else n_train
@@ -214,7 +231,8 @@ def run_repeated_benchmark(
                     locations, X, response, train, test, factors,
                     scenario.epsilon, scenario.phi_o, scenario.phi_p,
                     num_results, burnin, thin, data_seed + 100 * factors,
-                    scenario.tau2, scenario.rho,
+                    scenario.tau2, fitted_rho,
+                    fitted_likelihood,
                 )
                 metrics.update(shape_diagnostics(
                     np.asarray(truth["prevalence_mean"])[test],

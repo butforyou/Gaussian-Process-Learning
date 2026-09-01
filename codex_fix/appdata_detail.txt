@@ -1,0 +1,66 @@
+﻿
+=== AppData\Local ===
+   293.30 GB  files=1169023  Application Data
+     5.33 GB  files=   5274  Google
+     3.81 GB  files=    117  NVIDIA
+     3.01 GB  files=  39640  Programs
+     2.88 GB  files=    731  pip
+     2.40 GB  files=   1785  Wooduan
+     1.81 GB  files=   8599  Microsoft
+     1.75 GB  files=  11117  Lenovo
+     1.45 GB  files=  18896  JianyingPro
+     1.42 GB  files=  10724  JetBrains
+     1.28 GB  files=  10901  Packages
+     1.08 GB  files=  12352  MathWorks
+     0.91 GB  files=      1  Downloaded Installations
+     0.70 GB  files=   4022  OpenAI
+     0.69 GB  files=    329  Tencent
+     0.65 GB  files=     38  b1
+     0.63 GB  files=    917  GitHubDesktop
+     0.51 GB  files=   3667  Steam
+     0.31 GB  files=      1  javasharedresources
+     0.19 GB  files=   2215  npm-cache
+     0.19 GB  files=    127  JxBrowser
+     0.18 GB  files=    219  DingTalk_91
+     0.18 GB  files=   1625  NVIDIA Corporation
+     0.18 GB  files=    545  CefSharp
+     0.13 GB  files=      1  cokecloud-updater
+
+=== AppData\LocalLow ===
+     0.16 GB  files=     31  NVIDIA
+     0.07 GB  files=    604  Intel
+     0.02 GB  files=    191  webviewdata
+     0.00 GB  files=    264  Microsoft
+     0.00 GB  files=      1  dygame
+     0.00 GB  files=     11  AkabaStudio
+     0.00 GB  files=      4  24Entertainment
+     0.00 GB  files=      0  Wooduan
+     0.00 GB  files=      0  Temp
+     0.00 GB  files=      0  TENCENT
+
+=== AppData\Roaming ===
+     4.37 GB  files=  13215  Tencent
+     3.41 GB  files=  32529  kingsoft
+     1.62 GB  files=   7732  Code
+     0.89 GB  files=   1270  WNS
+     0.61 GB  files=  36151  npm
+     0.52 GB  files=   1614  douyin
+     0.43 GB  files=   2235  RStudio
+     0.41 GB  files=   4179  QQEX
+     0.41 GB  files=     95  Baidu
+     0.30 GB  files=   3954  QQ
+     0.30 GB  files=    760  Microsoft
+     0.27 GB  files=   1000  baidunetdisk
+     0.26 GB  files=     46  Wmpvp
+     0.20 GB  files=    123  5E��սƽ̨
+     0.20 GB  files=    114  Sangfor
+     0.18 GB  files=    535  DingTalk
+     0.14 GB  files=   9647  Python
+     0.13 GB  files=    164  bilibili
+     0.08 GB  files=     76  NetPower
+     0.06 GB  files=    120  ACLOS
+     0.04 GB  files=    209  Lenovo
+     0.04 GB  files=     45  MicrosoftydOffice
+     0.03 GB  files=     25  360huabao
+     0.03 GB  files=     15  io.github.clash-verge-rev.clash-verge-rev
+     0.03 GB  files=    579  JetBrains

@@ -240,6 +240,10 @@ class ZINCPINGSampler:
             if occurrence
             else self.model.positive_log_likelihood(self.mean, np.exp(self.log_alpha))
         )
+        # In the correlated lognormal version, changing the occurrence
+        # covariance also changes the first prevalence innovation.
+        if occurrence and self.model.config.positive_likelihood == "lognormal" and self.model.config.cross_correlation != 0:
+            old_ll += self.model.positive_log_likelihood(self.mean, np.exp(self.log_alpha))
         kernel.lengthscales.assign(np.exp(proposed_log))
         try:
             proposed_L = self.model.kernel_cholesky(kernel)
@@ -256,6 +260,8 @@ class ZINCPINGSampler:
             if occurrence
             else self.model.positive_log_likelihood(self.mean, np.exp(self.log_alpha))
         )
+        if occurrence and self.model.config.positive_likelihood == "lognormal" and self.model.config.cross_correlation != 0:
+            new_ll += self.model.positive_log_likelihood(self.mean, np.exp(self.log_alpha))
         ratio = (
             new_ll
             + self._log_prior_log_parameter(proposed_log)

@@ -1,0 +1,152 @@
+﻿=== C:\ top-level (excluding Windows for now) ===
+    0.00 GB  files=     14  $Recycle.Bin                             C:\$Recycle.Bin
+    0.01 GB  files=      2  AppData                                  C:\AppData
+    0.00 GB  files=      0  Config.Msi                               C:\Config.Msi
+    0.00 GB  files=      1  data                                     C:\data
+    0.00 GB  files=      0  Documents and Settings                   C:\Documents and Settings
+    0.04 GB  files=     15  DRMsoft                                  C:\DRMsoft
+    0.00 GB  files=      0  GameHL                                   C:\GameHL
+    0.00 GB  files=      0  inetpub                                  C:\inetpub
+    0.00 GB  files=      0  KavPDF                                   C:\KavPDF
+    0.00 GB  files=      0  KDubaSoftDownloads                       C:\KDubaSoftDownloads
+    0.00 GB  files=      0  logs                                     C:\logs
+    0.00 GB  files=      1  OneDriveTemp                             C:\OneDriveTemp
+    0.00 GB  files=      6  PDFConverter                             C:\PDFConverter
+    0.00 GB  files=      0  PerfLogs                                 C:\PerfLogs
+   16.05 GB  files=  52079  Program Files                            C:\Program Files
+  174.86 GB  files=  78554  Program Files (x86)                      C:\Program Files (x86)
+   17.36 GB  files=  30639  ProgramData                              C:\ProgramData
+    0.00 GB  files=      0  Recovery                                 C:\Recovery
+    0.00 GB  files=      1  SDKTemp                                  C:\SDKTemp
+    0.27 GB  file          swapfile.sys                             C:\swapfile.sys
+    0.00 GB  files=      0  System Volume Information                C:\System Volume Information
+    0.00 GB  files=      3  tmp                                      C:\tmp
+  354.59 GB  files=1624249  Users                                    C:\Users
+    0.00 GB  files=      0  XboxGames                                C:\XboxGames
+
+=== System files on C:\ ===
+    0.27 GB  file          swapfile.sys                             C:\swapfile.sys
+
+=== User profile top-level ===
+    0.02 GB  files=    156  .agents                                  C:\Users\�¹ں�\.agents
+    0.00 GB  files=      0  .astropy                                 C:\Users\�¹ں�\.astropy
+    0.00 GB  files=      0  .aws                                     C:\Users\�¹ں�\.aws
+    0.00 GB  files=      0  .azure                                   C:\Users\�¹ں�\.azure
+    4.97 GB  files=  22360  .cache                                   C:\Users\�¹ں�\.cache
+    0.00 GB  files=      9  .cc-switch                               C:\Users\�¹ں�\.cc-switch
+    0.20 GB  files=    751  .claude                                  C:\Users\�¹ں�\.claude
+    0.58 GB  files=   4158  .codex                                   C:\Users\�¹ں�\.codex
+    0.00 GB  files=      6  .conda                                   C:\Users\�¹ں�\.conda
+    0.15 GB  files=     18  .config                                  C:\Users\�¹ں�\.config
+    0.00 GB  files=      6  .copilot                                 C:\Users\�¹ں�\.copilot
+    0.98 GB  files=    185  .deepseek                                C:\Users\�¹ں�\.deepseek
+    0.00 GB  files=      0  .docker                                  C:\Users\�¹ں�\.docker
+    0.00 GB  files=      0  .dotnet                                  C:\Users\�¹ں�\.dotnet
+    0.50 GB  files=  65910  .dsh                                     C:\Users\�¹ں�\.dsh
+    0.00 GB  files=      1  .FineBI50                                C:\Users\�¹ں�\.FineBI50
+    0.00 GB  files=      0  .FineBI51                                C:\Users\�¹ں�\.FineBI51
+    0.00 GB  files=      0  .FineReport100                           C:\Users\�¹ں�\.FineReport100
+    0.24 GB  files=    133  .git                                     C:\Users\�¹ں�\.git
+    0.00 GB  files=      0  .idlerc                                  C:\Users\�¹ں�\.idlerc
+    0.00 GB  files=     10  .ipynb_checkpoints                       C:\Users\�¹ں�\.ipynb_checkpoints
+    0.01 GB  files=     11  .ipython                                 C:\Users\�¹ں�\.ipython
+    0.00 GB  files=      3  .jupyter                                 C:\Users\�¹ں�\.jupyter
+    0.00 GB  files=      1  .keras                                   C:\Users\�¹ں�\.keras
+    0.00 GB  files=      2  .leigod                                  C:\Users\�¹ں�\.leigod
+    0.00 GB  files=      0  .LemuHyperv                              C:\Users\�¹ں�\.LemuHyperv
+    0.00 GB  files=      2  .matplotlib                              C:\Users\�¹ں�\.matplotlib
+    0.00 GB  files=      1  .modelscope                              C:\Users\�¹ں�\.modelscope
+    0.00 GB  files=      0  .oracle_jre_usage                        C:\Users\�¹ں�\.oracle_jre_usage
+    0.00 GB  files=      0  .spss                                    C:\Users\�¹ں�\.spss
+    0.00 GB  files=      5  .ssh                                     C:\Users\�¹ں�\.ssh
+    0.00 GB  files=      0  .templateengine                          C:\Users\�¹ں�\.templateengine
+    1.34 GB  files=  24996  .vscode                                  C:\Users\�¹ں�\.vscode
+    0.00 GB  files=      4  .vscode-R                                C:\Users\�¹ں�\.vscode-R
+    0.00 GB  files=      4  .vscode-shared                           C:\Users\�¹ں�\.vscode-shared
+    0.00 GB  files=      0  ansel                                    C:\Users\�¹ں�\ansel
+  341.30 GB  files=1438674  AppData                                  C:\Users\�¹ں�\AppData
+    0.00 GB  files=      0  Application Data                         C:\Users\�¹ں�\Application Data
+    0.00 GB  files=      1  Contacts                                 C:\Users\�¹ں�\Contacts
+    0.00 GB  files=      0  Cookies                                  C:\Users\�¹ں�\Cookies
+    0.00 GB  files=     23  DataGripProjects                         C:\Users\�¹ں�\DataGripProjects
+    0.73 GB  files=   3486  Desktop                                  C:\Users\�¹ں�\Desktop
+    1.67 GB  files=  51020  Documents                                C:\Users\�¹ں�\Documents
+    0.00 GB  files=      1  Downloads                                C:\Users\�¹ں�\Downloads
+    0.00 GB  files=      2  Favorites                                C:\Users\�¹ں�\Favorites
+    0.00 GB  files=      3  Links                                    C:\Users\�¹ں�\Links
+    0.00 GB  files=      0  Local Settings                           C:\Users\�¹ں�\Local Settings
+    0.27 GB  files=     16  Music                                    C:\Users\�¹ں�\Music
+    0.00 GB  files=      0  My Documents                             C:\Users\�¹ں�\My Documents
+    0.00 GB  files=      0  NetHood                                  C:\Users\�¹ں�\NetHood
+    0.01 GB  files=      5  OneDrive                                 C:\Users\�¹ں�\OneDrive
+    0.02 GB  files=     86  Pictures                                 C:\Users\�¹ں�\Pictures
+    0.00 GB  files=      0  PrintHood                                C:\Users\�¹ں�\PrintHood
+    0.00 GB  files=      0  Recent                                   C:\Users\�¹ں�\Recent
+    0.00 GB  files=      2  sangfor                                  C:\Users\�¹ں�\sangfor
+    0.00 GB  files=      1  Saved Games                              C:\Users\�¹ں�\Saved Games
+    0.00 GB  files=      5  Searches                                 C:\Users\�¹ں�\Searches
+    0.00 GB  files=      0  SendTo                                   C:\Users\�¹ں�\SendTo
+    0.00 GB  files=      0  source                                   C:\Users\�¹ں�\source
+    0.02 GB  files=      6  SQLite                                   C:\Users\�¹ں�\SQLite
+    0.00 GB  files=      0  Templates                                C:\Users\�¹ں�\Templates
+    0.00 GB  files=      1  Videos                                   C:\Users\�¹ں�\Videos
+    0.00 GB  files=    168  WPS Cloud Files                          C:\Users\�¹ں�\WPS Cloud Files
+    0.08 GB  files=     65  WPSDrive                                 C:\Users\�¹ں�\WPSDrive
+    0.00 GB  files=      0  ����ʼ���˵�                                   C:\Users\�¹ں�\����ʼ���˵�
+
+=== Known cache / temp locations ===
+    0.00 GB  files=      0  Windows Temp                             C:\Windows\Temp
+    0.20 GB  files=     36  Windows Update cache                     C:\Windows\SoftwareDistribution\Download
+    6.85 GB  files=   1121  Windows Installer cache                  C:\Windows\Installer
+    0.00 GB  files=   4953  User Temp                                C:\Users\�¹ں�\AppData\Local\Temp
+    0.00 GB  files=     43  IE/Edge cache                            C:\Users\�¹ں�\AppData\Local\Microsoft\Windows\INetCache
+    2.88 GB  files=    731  pip cache                                C:\Users\�¹ں�\AppData\Local\pip\cache
+    0.19 GB  files=   2215  npm cache                                C:\Users\�¹ں�\AppData\Local\npm-cache
+    0.02 GB  files=    114  Edge browser cache                       C:\Users\�¹ں�\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+    0.03 GB  files=    165  Chrome cache                             C:\Users\�¹ں�\AppData\Local\Google\Chrome\User Data\Default\Cache
+    3.81 GB  files=    117  NVIDIA cache/installers                  C:\Users\�¹ں�\AppData\Local\NVIDIA
+    0.03 GB  files=     51  Docker data                              C:\Users\�¹ں�\AppData\Local\Docker
+    0.04 GB  files=     66  VS Code cache                            C:\Users\�¹ں�\AppData\Roaming\Code\Cache
+    4.97 GB  files=  22360  user .cache (now junction to D)          C:\Users\�¹ں�\.cache
+    0.00 GB  files=      1  Downloads folder                         C:\Users\�¹ں�\Downloads
+    0.34 GB  files=     33  Explorer thumbnails                      C:\Users\�¹ں�\AppData\Local\Microsoft\Windows\Explorer
+    0.00 GB  files=      0  Crash dumps                              C:\Users\�¹ں�\AppData\Local\CrashDumps
+    0.02 GB  files=    607  D3D shader cache                         C:\Users\�¹ں�\AppData\Local\D3DSCache
+    0.21 GB  files=    150  VS caches                                C:\Users\�¹ں�\AppData\Local\Microsoft\VisualStudio
+    1.42 GB  files=  10724  JetBrains caches                         C:\Users\�¹ں�\AppData\Local\JetBrains
+    0.69 GB  files=    329  Tencent app data                         C:\Users\�¹ں�\AppData\Local\Tencent
+
+=== Recycle Bin ===
+    0.00 GB  files=     14  Recycle Bin (C:)  C:\$Recycle.Bin
+
+=== TOP 30 by size ===
+  354.59 GB  Users                                    C:\Users
+  341.30 GB  AppData                                  C:\Users\�¹ں�\AppData
+  174.86 GB  Program Files (x86)                      C:\Program Files (x86)
+   17.36 GB  ProgramData                              C:\ProgramData
+   16.05 GB  Program Files                            C:\Program Files
+    6.85 GB  Windows Installer cache                  C:\Windows\Installer
+    4.97 GB  user .cache (now junction to D)          C:\Users\�¹ں�\.cache
+    4.97 GB  .cache                                   C:\Users\�¹ں�\.cache
+    3.81 GB  NVIDIA cache/installers                  C:\Users\�¹ں�\AppData\Local\NVIDIA
+    2.88 GB  pip cache                                C:\Users\�¹ں�\AppData\Local\pip\cache
+    1.67 GB  Documents                                C:\Users\�¹ں�\Documents
+    1.42 GB  JetBrains caches                         C:\Users\�¹ں�\AppData\Local\JetBrains
+    1.34 GB  .vscode                                  C:\Users\�¹ں�\.vscode
+    0.98 GB  .deepseek                                C:\Users\�¹ں�\.deepseek
+    0.73 GB  Desktop                                  C:\Users\�¹ں�\Desktop
+    0.69 GB  Tencent app data                         C:\Users\�¹ں�\AppData\Local\Tencent
+    0.58 GB  .codex                                   C:\Users\�¹ں�\.codex
+    0.50 GB  .dsh                                     C:\Users\�¹ں�\.dsh
+    0.34 GB  Explorer thumbnails                      C:\Users\�¹ں�\AppData\Local\Microsoft\Windows\Explorer
+    0.27 GB  Music                                    C:\Users\�¹ں�\Music
+    0.27 GB  swapfile.sys (system)                    C:\swapfile.sys
+    0.27 GB  swapfile.sys                             C:\swapfile.sys
+    0.24 GB  .git                                     C:\Users\�¹ں�\.git
+    0.21 GB  VS caches                                C:\Users\�¹ں�\AppData\Local\Microsoft\VisualStudio
+    0.20 GB  .claude                                  C:\Users\�¹ں�\.claude
+    0.20 GB  Windows Update cache                     C:\Windows\SoftwareDistribution\Download
+    0.19 GB  npm cache                                C:\Users\�¹ں�\AppData\Local\npm-cache
+    0.15 GB  .config                                  C:\Users\�¹ں�\.config
+    0.08 GB  WPSDrive                                 C:\Users\�¹ں�\WPSDrive
+    0.04 GB  VS Code cache                            C:\Users\�¹ں�\AppData\Roaming\Code\Cache

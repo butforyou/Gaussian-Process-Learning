@@ -73,14 +73,35 @@ def predict_held_out(
     near_draws = np.empty((n_draws, n_test))
     marginal_draws = np.empty((n_draws, n_test))
 
-    occurrence_operator, _ = _conditional_operator(
-        occurrence_kernel, train_locations, test_locations, config.jitter
+    # If lengthscales were sampled, the conditional GP operator must be
+    # rebuilt for every draw.  Otherwise held-out predictions would treat a
+    # learned hyperparameter as if it were fixed.
+    phi_o_draws = getattr(result, "phi_o", None)
+    phi_p_draws = getattr(result, "phi_p", None)
+    original_phi_o = occurrence_kernel.lengthscales.numpy().copy()
+    original_phi_p = prevalence_kernel.lengthscales.numpy().copy()
+    fixed_operators = (
+        phi_o_draws is None or phi_p_draws is None
+        or (np.allclose(phi_o_draws, phi_o_draws[0]) and np.allclose(phi_p_draws, phi_p_draws[0]))
     )
-    prevalence_operator, factor_variance = _conditional_operator(
-        prevalence_kernel, train_locations, test_locations, config.jitter
-    )
-    occurrence_test = (occurrence_operator @ result.occurrence_field.T).T
+    if fixed_operators:
+        occurrence_operator, _ = _conditional_operator(
+            occurrence_kernel, train_locations, test_locations, config.jitter
+        )
+        prevalence_operator, factor_variance = _conditional_operator(
+            prevalence_kernel, train_locations, test_locations, config.jitter
+        )
     for draw in range(n_draws):
+        if not fixed_operators:
+            occurrence_kernel.lengthscales.assign(phi_o_draws[draw])
+            prevalence_kernel.lengthscales.assign(phi_p_draws[draw])
+            occurrence_operator, _ = _conditional_operator(
+                occurrence_kernel, train_locations, test_locations, config.jitter
+            )
+            prevalence_operator, factor_variance = _conditional_operator(
+                prevalence_kernel, train_locations, test_locations, config.jitter
+            )
+        occurrence_test = occurrence_operator @ result.occurrence_field[draw]
         factor_mean = (prevalence_operator @ result.ping_factors[draw].T).T
         h_test = np.prod(factor_mean, axis=0)
         if config.positive_likelihood == "lognormal":
@@ -93,7 +114,7 @@ def predict_held_out(
             m = config.epsilon + result.sigma2_p[draw] * h_test**2
         eta = (
             test_covariates @ result.beta_o[draw]
-            + result.tau_o[draw] * occurrence_test[draw]
+            + result.tau_o[draw] * occurrence_test
         )
         pi = expit(eta)
         pi_draws[draw] = pi
@@ -103,6 +124,8 @@ def predict_held_out(
             near_draws[draw] = pi*ndtr((np.log(config.near_zero_cutoff)-latent_mu)/np.sqrt(config.lognormal_tau2))
         else:
             near_draws[draw] = pi*gammainc(result.alpha[draw], result.alpha[draw]*config.near_zero_cutoff/m)
+    occurrence_kernel.lengthscales.assign(original_phi_o)
+    prevalence_kernel.lengthscales.assign(original_phi_p)
     return {
         "occurrence_probability_draws": pi_draws,
         "prevalence_mean_draws": m_draws,
