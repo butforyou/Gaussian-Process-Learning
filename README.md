@@ -1,78 +1,92 @@
-# ZINC–PING 代码目录说明
+# ZINC-PING 项目说明
 
-### 模拟数据原理
+本目录用于实现和测试 ZINC-PING 空间模型，包括模拟数据生成、模型拟合、后验预测、基线方法比较和实验结果整理。
 
-对于每个样本，我们随机生成协变量矩阵 X = [X₁, X₂]。我们在模拟研究的所有数据集中使用相同的回归系数 β_o = β_p = (1, 1)ᵀ。空间随机效应 W_o 和 W_p 从 Recta 等（2012）提出的多元高斯过程中生成。需要注意的是，高昂的计算成本使得仔细探索模型结构并将其扩展到更高维的情境变得困难。
+## 主入口
 
-$$
-\begin{bmatrix} W_o \\ W_p \end{bmatrix} \sim N\left(
-\begin{bmatrix} 0 \\ 0 \end{bmatrix},
-\begin{bmatrix}
-C(\cdot|\nu_o, \phi_o, \sigma^2_o) & \rho L_o L_p^T \\
-\rho L_o L_p^T & C(\cdot|\nu_p, \phi_p, \sigma^2_p)
-\end{bmatrix}
-\right)
-$$
+项目当前的主入口是：
 
-其中 C(·|ν_o, φ_o, σ²_o) 和 C(·|ν_p, φ_p, σ²_p) 分别是 W_o 和 W_p 的协方差矩阵。ρ 表示同一位置发生和程度过程之间的交叉相关性。我们设 ρ=0.7 以施加中等程度的正交叉相关。L_o 和 L_p 分别是 C(·|ν_o, φ_o, σ²_o) 和 C(·|ν_p, φ_p, σ²_p) 的下三角 Cholesky 因子。协方差矩阵来自 Matérn 类（参见 Rasmussen 和 Williams, 2006; Rasmussen, 2004），参数为 ν_o=ν_p=0.5，σ²_o=σ²_p=1，φ_o=φ_p=0.2。我们使用指数协方差函数（ν=0.5）来生成一个"粗糙"的、非均方可微的潜在空间过程（Rasmussen, 2004）。
+`notebooks/model_comparison_experiment.ipynb`
 
-我们首先从潜在发生过程 O(s) 中生成实现，其潜在概率表面被建模为 π(s) = logit⁻¹(X(s)′β_O + W_O(s))。然后，我们从相应的程度分布 F̃(·|θ(s))（式 2）中生成具有空间变化强度（或均值）过程 θ(s) 的程度过程 P(s) 的实现。我们分别使用零截断泊松分布、对数正态分布、泊松分布和 Type I Tobit 分布来处理栅栏计数、栅栏半连续、混合计数和混合半连续的情况。对于栅栏计数和混合计数的情况，我们将潜在强度过程建模为 θ(s) = exp{X(s)′β_P + W_p(s)}。对于半连续模型，我们指定 θ(s) = (μ(s), τ²)，其中均值过程 μ(s) = X(s)′β_P + W_p(s)，方差 τ²=0.1。最后，观测数据从相应的空间两部模型 F(·|O(s), P(s)) 的分布中抽取。我们的模拟数据集在零值和非零值观测的数量上是平衡的（见补充材料的摘要）。
+该 Notebook 负责配置模拟场景、运行模型比较、汇总评价指标并绘制实验结果。正常开展实验时，应优先从这里开始。
 
-## zinc_ping：核心代码
+`notebooks/` 中的 CSV 文件是 Notebook 运行产生的结果或中间检查点，不是独立入口。
 
-### `synthetic.py`
+## 目录与模块
 
-负责生成模拟空间数据。
+### `zinc_ping/`
 
-- `_exponential_covariance()`：根据空间位置距离构造指数协方差矩阵，对应 Matérn 核的 `ν=0.5` 情况。
-- `make_spatial_demo()`：生成小型规则网格 Gamma hurdle 示例，主要用于快速测试。
-- `make_ping_simulation()`：按照 Gamma–PING 结构生成与 ZINC–PING 模型匹配的数据。
-- `make_lee_haran_semicontinuous()`：生成 Lee–Haran hurdle-lognormal 半连续空间数据，包括相关的发生过程和程度过程，并支持设置目标零值比例。
+项目的 Python 核心代码。
 
-### `model.py`
+- `synthetic.py`：生成 Gamma-PING、Lee-Haran 半连续模型等模拟数据。
+- `model.py`：定义 ZINC-PING 模型、配置参数和似然函数。
+- `sampler.py`：执行 MCMC 后验采样。
+- `prediction.py`：在测试位置计算发生概率、条件正值均值、近零概率和无条件均值。
+- `evaluation.py`：划分训练集与测试集，并计算预测指标。
+- `baselines.py`：实现 GPR、GPC、GPCR 等基础比较方法。
+- `benchmark.py`：组织多场景、多次重复的模拟实验。
+- `kernel_experiments.py`：用于比较不同核函数或空间相关设定。
+- `plotting.py`：负责实验结果与空间曲面的绘图。
+- `__init__.py`：统一导出常用类和函数。
 
-负责定义 ZINC–PING 模型及似然函数。
+### `notebooks/`
 
-### `sampler.py`
+实验运行与结果展示目录。
 
-负责模型的 MCMC 后验采样。
+- `model_comparison_experiment.ipynb`：主实验入口。
+- `gamma_results*.csv`：Gamma 相关实验结果及检查点。
+- `overnight_results*.csv`：较长时间运行的实验结果及检查点。
+- `kernel_comparison_results.csv`：核函数比较结果。
 
-### `prediction.py`
+### `tests/`
 
-负责验证集空间位置的后验预测。
+自动化测试，用于检查数据生成、模型维度、采样过程和评价指标是否正常。
 
-- 根据训练位置和验证位置构造 GP 条件预测算子。
-- 将训练位置的后验潜在场外推到验证位置。
-- 分别计算发生概率、正值条件均值、近零概率和最终无条件均值。
-- 对 PING 乘积过程使用条件二阶矩计算测试位置的平方乘积期望。
+### `references/`
 
-### `evaluation.py`
+论文和实验设计参考资料。目前包含 ZINC-PING 论文草稿。
 
-负责数据划分和预测评价。
+### `PICAR_Z_Code-main/`
 
-### `baselines.py`
+PICAR-Z 原始 R 代码及其辅助脚本，作为比较方法和数据生成机制的参考。它目前没有完整接入 Python 主实验 Notebook。
 
-负责实现模型比较中使用的基础方法。
+### `dataset/`
 
-- `ZERO`：所有位置都预测为零。
-- `GPC`：使用高斯过程分类器预测正值发生概率。
-- `GPR`：直接对完整响应进行高斯过程回归。
-- `GPCR`：组合 GPC 与使用全部训练样本拟合的 GPR。
-- `GPCR≠0`：组合 GPC 与仅使用正值样本拟合的 GPR。
+目前保存了南极 Ross Embayment 冰层厚度与表面高程数据，包括 `icethk.txt`、`srfelev.txt` 和元数据文件。
 
-### `benchmark.py`
+这部分数据集目前仍未完成清洗、字段说明、训练/测试划分和模型接口适配，因此尚未放入主实验流程。当前 Notebook 主要运行模拟实验，不能把 `dataset/` 中的数据视为已经完成的真实数据实验。
 
-负责组织完整的重复模拟实验。
+### `not reviewed/`
 
-## `notebooks/`：实验入口
+这里存放新补充但尚未正式审核、尚未并入主实验 Notebook 的第三章实验代码：
 
-### `model_comparison_experiment.ipynb`
+- `section3_protocol.py`：论文第三章两组模拟的数据生成规则和评价指标。
+- `run_section3_smoke.py`：快速检查数据生成和指标计算是否能够运行。
+- `run_section3_experiment.py`：运行 GPR 与 ZINC-1、ZINC-3、ZINC-5 的初步拟合实验。
+- `tobit_semicontinuous_generator.py`：将 NIMBLE 半连续 Tobit 模型转换成 Python 数据生成脚本。
+- `results/`：上述脚本产生的临时结果。
 
-核心实验 Notebook，负责：
+`not reviewed/` 中的内容目前只能视为实验草稿，原因包括：
 
-1. 设置 `n=100/200/300` 与零比例 `30%/50%/70%` 的交叉场景；
-2. 设置 80% 训练集和 20% 验证集；
-3. 运行 ZERO、GPC、GPR、GPCR、GPCR≠0、ZIGP 和 ZINC–PING；
-4. 汇总核心预测指标和尾部恢复指标；
-5. 检查实际零比例和异常预测值；
-6. 绘制模型比较图和代表场景的程度曲面。
+- 尚未并入主入口 `model_comparison_experiment.ipynb`；
+- ZIGP 和 PICAR-Z 比较方法尚未完整接入；
+- Tobit 生成器暂时按 hurdle-Tobit 解释实现，仍需结合原始 `dTobit` 定义核对；
+- 小规模运行结果只用于验证流程，不能直接作为论文最终结果；
+- 论文要求的完整样本规模、100 次重复和正式 MCMC 设置尚未全部运行。
+
+## 环境
+
+主要依赖记录在 `requirements.txt` 中。
+
+启动主 Notebook：
+
+```powershell
+conda activate zinc-ping
+jupyter notebook notebooks/model_comparison_experiment.ipynb
+```
+
+运行测试：
+
+```powershell
+conda run -n zinc-ping python -m pytest tests/test_zinc_ping.py -q
+```

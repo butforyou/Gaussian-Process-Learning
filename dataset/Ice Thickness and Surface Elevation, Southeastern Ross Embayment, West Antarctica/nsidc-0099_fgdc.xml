@@ -1,0 +1,225 @@
+<?xml version="1.0"?> 
+<metadata> 
+  <idinfo> 
+    <datsetid>NSIDC-0099</datsetid>
+    <citation> 
+      <citeinfo> 
+        <origin>Donald D. Blankenship</origin>
+        <pubdate>Unknown</pubdate>
+        <title>Ice Thickness and Surface Elevation, Southeastern Ross Embayment, West Antarctica</title>
+        <edition></edition>
+        <geoform>Table</geoform>
+        <serinfo>
+          <sername></sername>
+          <issue></issue>
+        </serinfo>
+        <pubinfo>
+          <pubplace>Boulder, CO  U.S.A.</pubplace>
+          <publish>National Snow and Ice Data Center (NSIDC)</publish>
+        </pubinfo>
+        <onlink>http://nsidc.org/NSIDC/CATALOG/ENTRIES/nsi-0099.html</onlink>
+      </citeinfo> 
+    </citation> 
+    <descript> 
+      <abstract>  
+        Ice surface elevation and ice thickness data are available for a portion 
+        of the West Antarctic Ice Sheet.  The investigators utilized a laser 
+        altimeter and ice-penetrating radar mounted to a Twin Otter aircraft to 
+        survey the ice sheet. Ice surface elevations and ice thickness data, 
+        derived from laser altimetry and radar sounding results, are available in 
+        ASCII format via ftp.
+        
+        These data are a result of the Corridor Aerogeophysics of the 
+        Southeastern Ross Transect Zone (CASERTZ) experiments of the 1990s.
+        
+        The CASERTZ geophysical surveys were aimed at understanding geological
+        
+        controls on ice streams of the West Antarctic Ice Sheet, ultimately to 
+        help assess the potential for ice sheet collapse. Blankenship et
+        
+        al. (2001) used ice surface elevations and ice thicknesses (reported 
+        here) to calculate driving stresses across the ice sheet and thus to 
+        identify regions of rapid basal movement by ice streams.
+        
+      </abstract>
+      <purpose>scientific research</purpose> 
+      <supplinf> 
+        Blankenship, D.D., S.D. Kempf, D.L. Morse, M.E. Peters, R.E. Bell, and 
+        R.B. Arko, in press. Airborne laser altimetry over the central West
+        
+        Antarctic Ice Sheet. International Archives of ISPRS, Comm 3 (extended 
+        abstract).
+        
+        Blankenship, D.D., D.L. Morse, C.A. Finn, R.E. Bell, M.E. Peters, S.D. 
+        Kempf, S.M. Hodge, M. Studinger, J.C. Behrendt, and J.M. Brozena, 2001. 
+        Geologic controls on the initiation of rapid basal motion for west 
+        Antarctic ice streams: A geophysical perspective including new airborne 
+        radar sounding and laser altimetry results. The West
+        
+        Antarctic Ice Sheet: Behavior and Environment. Antarctic Research
+        
+        Series 77, 105-121.
+        
+        Blankenship, D. and R. Bell, 1993. Delving into the West Antarctic Ice 
+        Sheet. Geotimes 38 (8), 12-15.
+        
+      </supplinf>
+    </descript> 
+    <timeperd> 
+      <timeinfo> 
+        <rngdates>
+          <begdate>19911227</begdate>
+          <enddate>19960102</enddate>
+        </rngdates> 
+      </timeinfo> 
+      <current>publication date</current> 
+    </timeperd> 
+    <status> 
+      <progress>COMPLETE</progress>
+      <update>Unknown</update> 
+    </status> 
+    <spdom> 
+      <bounding>
+        <westbc>-104.0000</westbc>
+        <eastbc>-134.0000</eastbc>
+        <northbc>-80.0000</northbc>
+        <southbc>-84.0000</southbc>
+      </bounding> 
+    </spdom> 
+    <keywords> 
+      <theme>
+        <themekt>GCMD</themekt>
+        <themekey>EARTH SCIENCE &gt; Cryosphere &gt; Glaciers/Ice Sheets &gt; Glacier Elevation/Ice Sheet Elevation</themekey>
+        <themekey>EARTH SCIENCE &gt; Cryosphere &gt; Glaciers/Ice Sheets &gt; Glacier Thickness/Ice Sheet Thickness</themekey>
+        <themekey>EARTH SCIENCE &gt; Cryosphere &gt; Glaciers/Ice Sheets &gt; Ice Sheets</themekey>
+        <themekey>EARTH SCIENCE &gt; Cryosphere &gt; Snow/Ice &gt; Ice Depth/Thickness</themekey>
+        <themekey>EARTH SCIENCE &gt; Hydrosphere &gt; Glaciers/Ice Sheets &gt; Glacier Elevation/Ice Sheet Elevation</themekey>
+        <themekey>EARTH SCIENCE &gt; Hydrosphere &gt; Glaciers/Ice Sheets &gt; Glacier Thickness/Ice Sheet Thickness</themekey>
+        <themekey>EARTH SCIENCE &gt; Hydrosphere &gt; Glaciers/Ice Sheets &gt; Ice Sheets</themekey>
+        <themekey>EARTH SCIENCE &gt; Hydrosphere &gt; Snow/Ice &gt; Ice Depth/Thickness</themekey>
+      </theme>
+      
+      <place>
+        <placekt>GCMD</placekt>
+        <placekey>Antarctica</placekey>
+      </place> 
+    </keywords> 
+    <accconst> 
+      None
+    </accconst>
+    <useconst> 
+      None
+    </useconst>
+    <ptcontac> 
+      <cntinfo> 
+        <cntorgp> 
+          <cntorg>National Snow and Ice Data Center (NSIDC)</cntorg> 
+          <cntper>User Services</cntper> 
+        </cntorgp> 
+        <cntaddr> 
+          <addrtype>mailing</addrtype> 
+          <address> 
+            CIRES, 449 UCB 
+            University of Colorado 
+          </address> 
+          <city>Boulder</city> 
+          <state>CO</state> 
+          <postal>80309-0449</postal> 
+          <country>United States</country> 
+        </cntaddr> 
+        <cntvoice>+1 303-492-6199</cntvoice> 
+        <cntfax>+1 303-492-2468</cntfax> 
+        <cntemail>nsidc@nsidc.org</cntemail> 
+      </cntinfo> 
+    </ptcontac>  
+    <browse>
+      <browsen></browsen>
+      <browsed>
+      </browsed>
+      <browset></browset>
+    </browse>
+  </idinfo> 
+  <distinfo> 
+    <distrib> 
+      <cntinfo> 
+        <cntorgp> 
+          <cntorg>National Snow and Ice Data Center (NSIDC)</cntorg> 
+          <cntper>User Services</cntper> 
+        </cntorgp> 
+        <cntaddr> 
+          <addrtype>mailing</addrtype> 
+          <address> 
+            CIRES, 449 UCB 
+            University of Colorado 
+          </address> 
+          <city>Boulder</city> 
+          <state>CO</state> 
+          <postal>80309-0449</postal> 
+          <country>United States</country> 
+        </cntaddr> 
+        <cntvoice>+1 303-492-6199</cntvoice> 
+        <cntfax>+1 303-492-2468</cntfax> 
+        <cntemail>nsidc@nsidc.org</cntemail> 
+      </cntinfo> 
+    </distrib> 
+    <resdesc>NSIDC-0099</resdesc>
+    <distliab> 
+      While every effort has been made to ensure that these data are accurate and reliable  
+      within the limits of the current state of the art, NSIDC cannot assume liability for  
+      any damages caused by any errors or omissions in the data, nor as a result of the  
+      failure of the data to function on a particular system. NSIDC makes no warranty,  
+      expressed or implied, nor does the fact of distribution constitute such a warranty. 
+    </distliab> 
+    <stdorder> 
+      <digform> 
+        <digtinfo>
+          <formname>ASCII text files</formname>
+          <transize>4000 KB</transize>
+        </digtinfo>
+        <digtopt> 
+          <onlinopt> 
+            <computer>
+              <networka>
+                <networkr>ftp://sidads.colorado.edu/pub/DATASETS/AGDC/blankenship_nsi0099/</networkr>
+              </networka>
+            </computer>
+          </onlinopt> 
+          <offoptn>
+            <offmedia>ftp</offmedia>
+	    <recfmt>ASCII text files</recfmt>
+          </offoptn>
+        </digtopt> 
+      </digform> 
+      <fees>None</fees>
+    </stdorder> 
+  </distinfo> 
+  <metainfo> 
+    <metd>20010820</metd>
+    <metrd>20011004</metrd>
+    <metfrd></metfrd>
+    <metc> 
+      <cntinfo> 
+        <cntorgp> 
+          <cntorg>National Snow and Ice Data Center (NSIDC)</cntorg> 
+          <cntper>User Services</cntper> 
+        </cntorgp> 
+        <cntaddr> 
+          <addrtype>mailing</addrtype> 
+          <address> 
+            CIRES, 449 UCB 
+            University of Colorado 
+          </address> 
+          <city>Boulder</city> 
+          <state>CO</state> 
+          <postal>80309-0449</postal> 
+          <country>United States</country> 
+        </cntaddr> 
+        <cntvoice>+1 303-492-6199</cntvoice> 
+        <cntfax>+1 303-492-2468</cntfax> 
+        <cntemail>nsidc@nsidc.org</cntemail> 
+      </cntinfo> 
+    </metc>  
+    <metstdn>FGDC Content Standard for Digital Geospatial Metadata: Extensions for Remote Sensing Metadata</metstdn> 
+    <metstdv>FGDC-STD-012-2002</metstdv> 
+  </metainfo> 
+</metadata> 
